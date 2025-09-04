@@ -8,18 +8,22 @@ export const AppRouter = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Rutas públicas */}
         <Route element={<PublicRoute />}>
-          <Route path="/" element={<Navigate to="./login" />}></Route>
-          <Route path="/login" element={<LoginPage />}></Route>
-          <Route path="/userRegister" element={<UserPage />}></Route>
+          <Route path="/" element={<Navigate to="./login" />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/userRegister" element={<UserPage />} />
         </Route>
 
+        {/* Rutas privadas */}
         <Route element={<PrivateLayout />}>
-          <Route path="/perfil" element={<PerfilPage />}></Route>
-          <Route path="/tasks" element={<TasksPage />}></Route>
+          <Route path="/perfil" element={<PerfilPage />} />
+          <Route path="/tasks" element={<TasksPage />} />
+          <Route path="/usuarios" element={<UserPage />} /> {/* 👉 Nuevo */}
         </Route>
 
-        <Route path="*" element={<NotFoundPage />}></Route>
+        {/* Not found */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
